@@ -12,7 +12,7 @@ Marketing site, live AI demo and admin area for an AI patient-enquiry service fo
 
 ## Local static preview
 
-Run `python3 -m http.server 3001` and open the site in a browser. This serves only the static pages: the demo falls back to a scripted preview, and pilot submissions will not work. For the serverless API, use a Vercel deployment with the environment variables and Neon schema below. The demo does not create a real appointment.
+Run `npm install` then `node preview-server.mjs` and open the site on port 3001. The server serves the public pages and API routes. It needs the environment variables below and a database initialized with `schema.sql`; without them the chat uses a scripted preview and pilot submissions cannot be saved. The demo does not create a real appointment.
 
 ## Setup (about 20 minutes)
 
@@ -37,7 +37,8 @@ Run `python3 -m http.server 3001` and open the site in a browser. This serves on
 | `ADMIN_PASSWORD` | a long password, at least 12 characters |
 | `GEMINI_MODEL` | optional, only if you need to override the default |
 
-4. Click Deploy.
+4. Click Deploy. Environment variables are scoped by environment: add `GEMINI_API_KEY` and `ADMIN_PASSWORD` to Preview too if you want branch preview deployments to use them. Redeploy after changing variables. Never commit or share the values.
+5. Open `/admin` on a deployment containing the `admin` and `api` folders, then sign in with the `ADMIN_PASSWORD` you configured. The database must have the tables from `schema.sql`. A Vercel-protected preview may first require signing in to Vercel.
 
 ## First live test (5 minutes)
 1. Open your site. In the demo, type "I'd like Invisalign" and complete a booking. The right-hand panel should fill in. If it says "Scripted preview" under the chat, the API is not connected: check the environment variables and redeploy.
