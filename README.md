@@ -1,30 +1,52 @@
 # Chairfill
 
-Chairfill answers every patient enquiry (missed calls, web forms, texts, Facebook and Instagram messages) for independent dental clinics within 60 seconds, books the appointment, sends reminders and follows up on no-shows.
+Marketing site, live AI demo and admin area for an AI patient-enquiry service for dental clinics.
 
-## Run locally
+- `index.html`: the site (plain HTML, CSS, JavaScript, no build step)
+- `api/chat.js`: demo chat, calls Gemini on the server
+- `api/lead.js`: saves pilot requests to Neon
+- `api/admin.js`: password-protected data for the admin page
+- `admin/index.html`: leads, demo chats and a pilot report generator
+- `schema.sql`: the three database tables
+- `privacy.html`, `terms.html`: templates with `[BRACKETED]` blanks to fill in
 
-```bash
-npm install
-npm run dev
-```
+## Local static preview
 
-Open http://localhost:3000
+Run `python3 -m http.server 3001` and open the site in a browser. This serves only the static pages: the demo falls back to a scripted preview, and pilot submissions will not work. For the serverless API, use a Vercel deployment with the environment variables and Neon schema below. The demo does not create a real appointment.
 
-## Backend
+## Setup (about 20 minutes)
 
-- `GET /api/health` — service health check
-- `POST /api/pilot` — pilot request form. Validates clinic/contact details and returns a reference ID. Records are appended to `data/pilot-requests.json` when the filesystem is writable (gitignored).
-- `POST /api/demo-booking` — demo booking from the interactive chat. Validates patient name/phone/service/slot and returns a booking ID. Records are appended to `data/demo-bookings.json` when writable. Demo bookings are fictional.
+### 1. Neon database
+1. Create a free project at neon.tech.
+2. Open the SQL Editor, paste the contents of `schema.sql`, and run it.
+3. On the project dashboard, copy the connection string (it starts with `postgresql://`). That is `DATABASE_URL`.
 
-## Interactive demo
+### 2. Gemini key
+1. Go to Google AI Studio and create an API key. That is `GEMINI_API_KEY`.
+2. Check the current model name in AI Studio. The code defaults to `gemini-2.5-flash`. If that name is retired, set `GEMINI_MODEL` to a current Flash model.
 
-The live demo on the homepage chats with a fictional clinic (Maple Street Dental), collects name/phone, offers real next-open slots generated from today, and posts the booking to `/api/demo-booking`. The front-desk panel updates live. No real patient data is used.
+### 3. GitHub and Vercel
+1. Upload this whole folder to a new GitHub repository (keep the `api`, `admin` and `lib` folders as they are).
+2. In Vercel choose Add New, Project, and import the repository. Framework Preset: Other. Leave build settings empty.
+3. Before deploying, open Environment Variables and add:
 
-## ROI calculator
+| Name | Value |
+| --- | --- |
+| `DATABASE_URL` | the Neon connection string |
+| `GEMINI_API_KEY` | your Gemini key |
+| `ADMIN_PASSWORD` | a long password, at least 12 characters |
+| `GEMINI_MODEL` | optional, only if you need to override the default |
 
-Client-side model with explicit assumptions: slow enquiries = monthly enquiries × % too slow; lost bookings = slow × booking rate; recovered value = lost bookings × average new-patient value; break-even = plan price ÷ patient value. Defaults are example inputs, not statistics.
+4. Click Deploy.
 
-## Pricing
+## First live test (5 minutes)
+1. Open your site. In the demo, type "I'd like Invisalign" and complete a booking. The right-hand panel should fill in. If it says "Scripted preview" under the chat, the API is not connected: check the environment variables and redeploy.
+2. Send a test pilot request through the form at the bottom.
+3. Go to `/admin`, sign in with `ADMIN_PASSWORD`, and check the lead and the demo chat appear.
 
-Starter $497/mo, Growth $997/mo, Premium $1,497/mo. Month-to-month with a free 7-day pilot.
+## Before you go public
+- Fill in the `[BRACKETED]` blanks in `privacy.html` and `terms.html` and have a lawyer review them.
+- Replace the placeholder name "Chairfill" if you choose another, and check every claim on the page is true for your business.
+- Never put keys in `index.html` or commit a `.env` file.
+- Demo messages are stored in your database. The privacy page says so. Keep the notice that visitors must not enter real personal or medical information.
+- Add a custom domain in Vercel under Settings, Domains.

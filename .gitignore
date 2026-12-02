@@ -1,7 +1,4 @@
-node_modules/
-.next/
-out/
-data/
-*.log
-.DS_Store
-.env*.local
+node_modules
+.env
+.env.*
+.vercel
