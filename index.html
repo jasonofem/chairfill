@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Chairfill answers every dental patient enquiry in under 60 seconds, books the appointment and follows up. Free 7-day pilot.">
 <title>Chairfill</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+try { var savedTheme = localStorage.getItem('chairfill-theme'); if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme; } catch (_) {}
+</script>
 <style>
 /* Layout concept: one long scroll for a dental-clinic buyer. Hero pairs the promise with a real text thread; the demo and the ROI calculator sit mid-page where the decision gets made. */
 :root{
@@ -57,12 +61,15 @@ section[id]{scroll-margin-top:76px}
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
 .brand{font:700 1.35rem var(--f-display);text-decoration:none;display:flex;align-items:center;gap:9px}
-.brand i{width:14px;height:14px;border-radius:5px 5px 7px 7px;background:var(--primary);display:block;box-shadow:inset 0 -4px 0 var(--accent)}
+.brand-mark{width:36px;height:36px;flex:none;display:block}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;font-weight:500;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 .header-cta{min-height:40px;padding:0 16px;font-size:.95rem}
 @media (max-width:820px){nav{display:none}}
+.header-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px;font:500 .85rem var(--f-body);cursor:pointer}
+@media(max-width:390px){.site-header .wrap{gap:8px}.brand{font-size:1.15rem}.header-cta{padding:0 10px}.theme-toggle{padding:0 8px}}
 
 /* hero */
 .hero{padding-block:56px 72px}
@@ -209,7 +216,7 @@ body{margin:0}
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top"><i aria-hidden="true"></i>Chairfill</a>
+    <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--primary)"/><path d="M12.5 11.5v9a6 6 0 0 0 6 6h7.5M18.5 26.5v4M13.5 30.5h14M26 14.5v7" fill="none" stroke="var(--primary-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="11.5" r="3" fill="var(--accent)"/></svg>Chairfill</a>
     <nav aria-label="Main"><ul>
       <li><a href="#how">How it works</a></li>
       <li><a href="#demo">Live demo</a></li>
@@ -217,7 +224,7 @@ body{margin:0}
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul></nav>
-    <a class="btn btn-accent header-cta" href="#pilot">Free pilot</a>
+    <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button><a class="btn btn-accent header-cta" href="#pilot">Free pilot</a></div>
   </div>
 </header>
 
@@ -235,20 +242,20 @@ body{margin:0}
       <p class="fineprint">Month-to-month. No contract. Free 7-day pilot.</p>
     </div>
     <div>
-      <div class="phone" aria-label="Example text conversation">
+      <div class="phone" aria-label="Illustrative text conversation">
         <div class="phone-top">
           <div class="avatar" aria-hidden="true">BS</div>
           <div><b>Bright Smile Dental</b><span>Virtual assistant</span></div>
         </div>
         <div class="thread">
-          <div class="stamp">SATURDAY 9:41 PM · CLINIC CLOSED</div>
+          <div class="stamp">ILLUSTRATIVE EXAMPLE · SATURDAY 9:41 PM</div>
           <div class="row me"><div class="msg">Hi, do you do Invisalign? Can I book a consult?</div></div>
           <div class="row bot"><div class="msg">Hi Maya, yes we do. Are you new to the practice?</div><span class="meta">Replied in 6 s</span></div>
           <div class="row me"><div class="msg">New patient</div></div>
           <div class="row bot"><div class="msg">Welcome! I have Monday at 9:00 AM or 11:30 AM. Which suits you?</div></div>
         </div>
       </div>
-      <div class="callchip"><span>Missed call <b>12:41 PM</b></span><span aria-hidden="true">→</span><span>Text sent <b>12:41 PM</b></span><span>(7 s)</span></div>
+      <div class="callchip"><span>Missed call <b>12:41 PM</b></span><span aria-hidden="true">→</span><span>Text sent <b>12:41 PM</b></span><span>(7 s, example)</span></div>
     </div>
   </div>
 </section>
@@ -347,7 +354,7 @@ body{margin:0}
         <label for="plan">Compare against a plan
           <select id="plan"><option value="497">Starter, $497 a month</option><option value="997" selected>Growth, $997 a month</option><option value="1497">Premium, $1,497 a month</option></select>
         </label>
-        <p class="disc">An illustrative estimate. Use your own numbers: your phone log and booking system show how many enquiries go unanswered.</p>
+        <p class="disc">An illustrative estimate, not a guarantee. Revenue at risk = enquiries × slow-reply rate × assumed booking rate × patient value. This assumes every opportunity could be recovered; actual results and costs will vary.</p>
       </div>
       <div class="card" aria-live="polite">
         <p class="eyebrow">Revenue at risk each month</p>
@@ -356,7 +363,7 @@ body{margin:0}
           <div class="kv"><dt>Enquiries answered too slowly</dt><dd id="rRisk">15</dd></div>
           <div class="kv"><dt>Bookings you could recover</dt><dd id="rBook">6</dd></div>
           <div class="kv"><dt>Plan cost</dt><dd id="rCost">$997</dd></div>
-          <div class="kv"><dt>Estimated return on the plan</dt><dd id="rX">9.0x</dd></div>
+          <div class="kv"><dt>Illustrative revenue / plan cost</dt><dd id="rX">9.0x</dd></div>
         </div>
         <div class="bars">
           <div class="bar"><span id="bRevL">Revenue at risk</span><div class="rev" id="bRev" style="width:100%"></div></div>
@@ -429,7 +436,7 @@ body{margin:0}
       <div><h3>Minimal data</h3><p>Name, phone number, reason for the visit and preferred time. No clinical details are collected.</p></div>
       <div><h3>Clear about being automated</h3><p>The assistant says it is the clinic's virtual assistant and never claims to be a person.</p></div>
       <div><h3>No medical advice</h3><p>Pain, swelling or bleeding is flagged to your team and the patient is told to call the clinic or emergency services.</p></div>
-      <div><h3>Consent and opt-out</h3><p>Every text can be stopped by replying STOP. Reminders and follow-ups only go to people who contacted your clinic or are on your own consented list. A business associate agreement is available on request.</p></div>
+      <div><h3>Consent and opt-out</h3><p>Every text can be stopped by replying STOP. Reminders and follow-ups only go to people who contacted your clinic or are on your own consented list. Discuss data handling and any required business associate agreement before using the service.</p></div>
     </div>
   </div>
 </section>
@@ -481,6 +488,22 @@ body{margin:0}
   var $=function(s){return document.querySelector(s)};
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
+  /* Keep the manual theme choice across visits; default to the system setting. */
+  var themeToggle = $("#themeToggle");
+  function updateThemeLabel() {
+    var theme = document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    themeToggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+  }
+  themeToggle.addEventListener('click', function () {
+    var current = document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('chairfill-theme', next); } catch (_) {}
+    updateThemeLabel();
+  });
+  updateThemeLabel();
+
   /* ---------- demo chat: live AI with a scripted fallback ---------- */
   var GREETING="Hi, this is the virtual assistant for Bright Smile Dental. What can I help you with today?";
   var CHIPS={
@@ -524,7 +547,7 @@ body{margin:0}
     chipsEl.innerHTML="";
     if(s.booked){addChip("Start over",restart);return}
     var st=nextStep();if(!st)return;
-    CHIPS[st].forEach(function(c){addChip(c,function(){submit(c)})});
+    (st === "time" && s.day === "Saturday" ? ["9:00 AM"] : CHIPS[st]).forEach(function(c){addChip(c,function(){submit(c)})});
   }
   function bookedCard(){
     var c=el("div","booked");c.appendChild(el("b",null,"Booked"));
@@ -590,7 +613,7 @@ body{margin:0}
       if(!liveWorked){
         /* the live assistant is not reachable (for example a static preview): switch to the scripted demo */
         history=[];mode="scripted";
-        $("#demoNote").textContent="Scripted preview. The live AI assistant is not connected on this page.";
+        $("#demoNote").textContent="Scripted preview with a fictional clinic. Please do not enter real personal or medical information. No appointment is made.";
         scriptedStart(true);
         addMsg("me",text,"You");chipsEl.innerHTML="";scriptedTurn(text);
       }else{
@@ -614,7 +637,7 @@ body{margin:0}
       s.flag=true;if(!s.treatment)s.treatment="Tooth pain (urgent)";render();
       reply(PAIN,function(){showChips()});return;
     }
-    if(st&&CHIPS[st].indexOf(text)>-1){
+    if(st&&CHIPS[st].indexOf(text)>-1 && !(st === "time" && s.day === "Saturday" && text !== "9:00 AM")){
       s[st]=text;
       if(st==="insurance")s.insurance=text.indexOf("Yes")===0?"Yes":(text.indexOf("No")===0?"No":"Not sure");
       render();
