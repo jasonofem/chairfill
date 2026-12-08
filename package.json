@@ -1,9 +1,11 @@
 {
-  "name": "chairfill",
+  "name": "molarping",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@neondatabase/serverless": ">=0.10.4 <2"
   }

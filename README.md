@@ -1,4 +1,4 @@
-# Chairfill
+# MolarPing
 
 Marketing site, live AI demo and admin area for an AI patient-enquiry service for dental clinics.
 
@@ -47,7 +47,7 @@ Run `npm install` then `node preview-server.mjs` and open the site on port 3001.
 
 ## Before you go public
 - Fill in the `[BRACKETED]` blanks in `privacy.html` and `terms.html` and have a lawyer review them.
-- Replace the placeholder name "Chairfill" if you choose another, and check every claim on the page is true for your business.
+- Confirm the MolarPing name and domain are available and obtain appropriate trademark clearance; check every claim on the page is true for your business.
 - Never put keys in `index.html` or commit a `.env` file.
 - Demo messages are stored in your database. The privacy page says so. Keep the notice that visitors must not enter real personal or medical information.
 - Add a custom domain in Vercel under Settings, Domains.

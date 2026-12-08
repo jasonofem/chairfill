@@ -35,4 +35,4 @@ http.createServer(async (req, res) => {
     res.setHeader('Content-Type', file.endsWith('.txt') ? 'text/plain; charset=utf-8' : file.endsWith('.svg') ? 'image/svg+xml' : 'text/html; charset=utf-8');
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch { res.statusCode = 500; res.end('Unable to load page'); }
-}).listen(3001, '0.0.0.0', () => console.log('Chairfill preview listening on port 3001'));
+}).listen(3001, '0.0.0.0', () => console.log('MolarPing preview listening on port 3001'));
