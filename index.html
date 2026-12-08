@@ -198,6 +198,17 @@ summary::after{content:"+";font:500 1.3rem var(--f-mono);color:var(--primary)}
 details[open] summary::after{content:"\2212"}
 details p{margin-top:10px;color:var(--muted);max-width:68ch}
 
+/* about */
+.about-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+.about-photo{position:relative;width:200px;height:200px;border-radius:18px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font:700 2rem var(--f-display)}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-copy{display:grid;gap:16px;min-width:0}
+.about-copy>p:not(.eyebrow){color:var(--muted)}
+.about-copy ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.about-copy .btn{justify-self:start}
+.about-copy small{color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:640px){.about-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+
 /* pilot */
 .pilot{background:var(--primary);color:var(--primary-ink)}
 .pilot .eyebrow{color:var(--primary-ink);opacity:.85}
@@ -223,6 +234,7 @@ body{margin:0}
       <li><a href="#roi">ROI</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#about">About</a></li>
     </ul></nav>
     <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button><a class="btn btn-accent header-cta" href="#pilot">Free pilot</a></div>
   </div>
@@ -449,6 +461,26 @@ body{margin:0}
     <details><summary>Which systems does it work with?</summary><p>Bookings go into a shared calendar or arrive as a ready-to-confirm request for your front desk. Direct sync with your practice software can be added clinic by clinic.</p></details>
     <details><summary>What happens during the pilot?</summary><p>Setup takes about an hour. You forward unanswered calls to a number we provide and connect your website form. After seven days you get a report with your own enquiries, reply times and bookings.</p></details>
     <details><summary>How do I cancel?</summary><p>Plans are month-to-month. Give 30 days' notice and you are done.</p></details>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo"><span aria-hidden="true">JO</span><img src="founder.jpg" alt="Jason Ofem, founder of MolarPing" width="200" height="200" loading="lazy" onerror="this.hidden=true"></div>
+    <div class="about-copy">
+      <p class="eyebrow">ABOUT</p>
+      <h2>Built by one founder who answers your messages</h2>
+      <p>Hi, I'm Jason Ofem, the founder of MolarPing. I build software, and I work remotely.</p>
+      <p>I started MolarPing after noticing how many new-patient enquiries dental clinics lose simply because nobody can reply in the first few minutes, at lunch, after hours or on weekends. MolarPing replies to every enquiry and missed call within 60 seconds and offers appointment slots, so your front desk starts the day with bookings instead of voicemails.</p>
+      <p>MolarPing is new, which is why the first 7 days are a free pilot with no contract. You deal with me directly. I set it up for your clinic myself and I stay close to the results.</p>
+      <ul>
+        <li>Replies to enquiries and missed calls within 60 seconds</li>
+        <li>Urgent or clinical questions go to a human on your team, never to the AI</li>
+        <li>Free 7-day pilot, month-to-month after that, stop any time</li>
+      </ul>
+      <a class="btn btn-primary" href="#pilot">Start a free pilot</a>
+      <small>Questions first? Email <a href="mailto:jasonofem79@gmail.com">jasonofem79@gmail.com</a></small>
+    </div>
   </div>
 </section>
 
